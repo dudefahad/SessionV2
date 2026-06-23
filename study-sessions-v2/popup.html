@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study Sessions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────────────────────── -->
+  <header class="hdr">
+    <div class="hdr-brand">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="12" height="15" rx="2" fill="#fbbf24" opacity="0.15"/>
+        <rect x="2" y="3" width="12" height="15" rx="2" stroke="#fbbf24" stroke-width="1.5"/>
+        <path d="M5 7h6M5 10h6M5 13h4" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="11" y="1" width="7" height="10" rx="1.5" fill="#1a1f35" stroke="#fbbf24" stroke-width="1.2"/>
+        <path d="M13 5h3M13 7.5h2" stroke="#fbbf24" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+      <span class="hdr-title">Study Sessions</span>
+    </div>
+    <div class="hdr-actions">
+      <button id="export-btn" class="hdr-btn" title="Export all sessions as JSON">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M7 2v7M4 6l3 3 3-3M2 10v1.5A.5.5 0 002.5 12h9a.5.5 0 00.5-.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Export
+      </button>
+      <button id="import-btn" class="hdr-btn" title="Import sessions from JSON">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M7 9V2M4 5l3-3 3 3M2 10v1.5A.5.5 0 002.5 12h9a.5.5 0 00.5-.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Import
+      </button>
+      <input type="file" id="import-file" accept=".json" style="display:none" aria-hidden="true">
+    </div>
+  </header>
+
+  <div id="current-info" class="current-info"></div>
+
+  <!-- ── SAVE PANEL ─────────────────────────────────────────────── -->
+  <div class="save-panel">
+    <div class="save-main-row">
+      <input
+        id="session-name"
+        type="text"
+        placeholder="Name this session…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Session name"
+      >
+      <button id="save-btn" aria-label="Save session">Save</button>
+    </div>
+
+    <div id="save-extras" class="save-extras" aria-hidden="true">
+      <textarea
+        id="save-notes"
+        class="save-notes"
+        placeholder="Context: where to resume, what to study next…"
+        rows="2"
+        aria-label="Session notes"
+      ></textarea>
+    </div>
+
+    <div class="save-sub-row">
+      <button id="notes-toggle" class="btn-subtle" aria-expanded="false">
+        📝 Add notes
+      </button>
+      <div id="save-colors" class="save-colors" role="group" aria-label="Session label color"></div>
+    </div>
+  </div>
+
+  <!-- ── TOOLBAR: search + filter ───────────────────────────────── -->
+  <div id="toolbar" class="toolbar" style="display:none" aria-label="Session filters">
+    <div class="search-row">
+      <svg class="search-icon" width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+        <circle cx="5.5" cy="5.5" r="4" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M9 9l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Search sessions…"
+        autocomplete="off"
+        aria-label="Search sessions"
+      >
+    </div>
+    <div id="filter-chips" class="filter-chips" role="group" aria-label="Filter by label"></div>
+  </div>
+
+  <!-- ── LIST HEADER ────────────────────────────────────────────── -->
+  <div id="list-header" class="list-header" style="display:none">
+    <span class="list-label">Sessions</span>
+    <span id="list-count" class="list-count"></span>
+  </div>
+
+  <!-- ── SESSION LIST ───────────────────────────────────────────── -->
+  <div class="sessions-scroll">
+    <div id="sessions-list" role="list"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
